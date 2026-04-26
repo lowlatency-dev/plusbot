@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>PlusBot Control</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">PlusBot</div>
+  <div class="toggle">
+    <label class="switch">
+      <input type="checkbox" id="toggleActive">
+      <span class="slider"></span>
+    </label>
+    <span id="statusLabel">OFF</span>
+  </div>
+  <div class="metrics">
+    <span>auth: <b id="authState">?</b></span>
+    <span>updates: <b id="updCount">0</b></span>
+    <span>reactions: <b id="reactCount">0</b></span>
+    <span>last latency: <b id="lastLatency">?</b> µs</span>
+  </div>
+</header>
+
+<nav>
+  <button class="tab active" data-tab="chats">Чаты</button>
+  <button class="tab" data-tab="test">Тест (ЛС)</button>
+  <button class="tab" data-tab="auth">Авторизация</button>
+  <button class="tab" data-tab="settings">Настройки</button>
+</nav>
+
+<main>
+  <!-- === TAB: Чаты === -->
+  <section id="tab-chats" class="tab-body active">
+    <div class="panel">
+      <h3>Добавить чат по названию</h3>
+      <div class="row">
+        <input id="chatQuery" placeholder="введи название беседы…">
+        <button id="btnSearch">Найти</button>
+        <button id="btnReloadChats" class="ghost">Перезагрузить список чатов</button>
+      </div>
+      <p class="hint">Если ничего не находится — нажми «Перезагрузить список чатов», подожди 5 сек, попробуй снова.</p>
+      <div id="searchResults"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Под слежением</h3>
+      <div id="rulesList">загрузка…</div>
+    </div>
+
+    <!-- модалка редактирования правила -->
+    <div id="ruleModal" class="modal hidden">
+      <div class="modal-inner">
+        <div class="modal-head">
+          <h3 id="ruleTitle">Правило</h3>
+          <button id="closeRule">×</button>
+        </div>
+        <div class="row">
+          <label>min:</label>
+          <input id="ruleMin" type="number" value="0">
+          <label>max:</label>
+          <input id="ruleMax" type="number" value="1000000000">
+          <button id="btnSaveRange">Сохранить диапазон</button>
+        </div>
+        <h4>Юзеры на которых реагируем</h4>
+        <div id="ruleUsers"></div>
+        <h4>Все участники чата</h4>
+        <div class="row">
+          <button id="btnLoadMembers">Загрузить участников</button>
+          <input id="manualUser" placeholder="@username или user_id числом">
+          <button id="btnManualAdd">Добавить</button>
+        </div>
+        <div id="membersList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === TAB: Тест (ЛС) === -->
+  <section id="tab-test" class="tab-body">
+    <div class="panel">
+      <h3>Тестовый режим в личке</h3>
+      <p class="hint">Включи, чтобы бот реагировал на сообщения от выбранных людей в ЛС — удобно для проверки без боевой беседы.</p>
+      <div class="row">
+        <label class="switch">
+          <input type="checkbox" id="toggleDm">
+          <span class="slider"></span>
+        </label>
+        <span id="dmLabel">DM режим: OFF</span>
+      </div>
+      <div class="row">
+        <label>min:</label>
+        <input id="dmMin" type="number" value="0" style="min-width:120px">
+        <label>max:</label>
+        <input id="dmMax" type="number" value="1000000000" style="min-width:160px">
+        <button id="btnDmRange">Сохранить диапазон</button>
+      </div>
+      <div class="row">
+        <input id="dmUserInput" placeholder="user_id друга (числом)">
+        <button id="btnDmAdd">Добавить</button>
+      </div>
+      <div id="dmUsers"></div>
+    </div>
+  </section>
+
+  <!-- === TAB: Авторизация Telegram === -->
+  <section id="tab-auth" class="tab-body">
+    <div class="panel">
+      <h3>Авторизация в Telegram</h3>
+      <div id="authStep"></div>
+    </div>
+  </section>
+
+  <!-- === TAB: Настройки === -->
+  <section id="tab-settings" class="tab-body">
+    <div class="panel">
+      <h3>Текст ответа</h3>
+      <div class="row">
+        <input id="responseText" value="+">
+        <button id="btnSaveText">Сохранить</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Смена пароля веб-панели</h3>
+      <div class="row">
+        <input id="newWebPass" type="password" placeholder="новый пароль">
+        <button id="btnSavePass">Изменить</button>
+      </div>
+      <p class="hint">После смены браузер запросит новый пароль.</p>
+    </div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

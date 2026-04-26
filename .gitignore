@@ -1,0 +1,35 @@
+# Build artifacts
+build/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+
+# Runtime data — credentials and TDLib state live here, NEVER commit
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# TDLib state
+tdlib/
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Local env / secrets
+.env
+.env.local
+*.local
